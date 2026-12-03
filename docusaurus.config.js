@@ -145,8 +145,8 @@ const config = {
         // 非文档页（主页等）上 activePlugin 为空时用它兜底，避免报错
         docsPluginIdForPreferredVersion: 'tech',
         // 插件默认只索引 /docs 路由；本站文档在 /Tech/ 和 /Assets/，必须显式声明
-        docsRouteBasePath: ['Tech', 'Assets'],
-        docsDir: [path.resolve(VAULT, 'Tech'), path.resolve(VAULT, 'Assets')],
+        docsRouteBasePath: ['Tech', 'Assets', 'DailyBrief'],
+        docsDir: [path.resolve(VAULT, 'Tech'), path.resolve(VAULT, 'Assets'), path.resolve(VAULT, 'DailyBrief')],
         indexBlog: false,
       },
     ],
@@ -196,6 +196,17 @@ const config = {
     [
       '@docusaurus/plugin-content-docs',
       {
+        id: 'dailybrief',
+        path: path.resolve(VAULT, 'DailyBrief'),
+        routeBasePath: 'DailyBrief',
+        sidebarPath: './sidebars-dailybrief.js',
+        showLastUpdateTime: false,
+        showLastUpdateAuthor: false,
+      },
+    ],
+    [
+      '@docusaurus/plugin-content-docs',
+      {
         id: 'assets',
         path: path.resolve(VAULT, 'Assets'),
         routeBasePath: 'Assets',
@@ -226,6 +237,7 @@ const config = {
         items: [
           { to: '/starred/starred-repos', label: '⭐ 标星', position: 'left' },
           { to: '/starred/software-inventory', label: '🧾 软件清单', position: 'left' },
+          { type: 'docSidebar', sidebarId: 'dailybrief', label: '📰 每日简报', position: 'left', docsPluginId: 'dailybrief' },
           { type: 'docSidebar', sidebarId: 'tech', label: 'Tech', position: 'left', docsPluginId: 'tech' },
           { type: 'docSidebar', sidebarId: 'assets', label: 'Assets', position: 'left', docsPluginId: 'assets' },
         ],
