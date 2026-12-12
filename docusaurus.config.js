@@ -5,6 +5,8 @@
 import path from 'node:path';
 import { themes as prismThemes } from 'prism-react-renderer';
 
+import rehypeDemoteExtraH1 from './src/plugins/rehype-demote-extra-h1.mjs';
+
 const VAULT = '/root/webhost/vault';
 
 // 分区落地页插件：把 /Tech、/Assets 注入为 exact 叶子路由（优先于 docs 根路由，
@@ -180,6 +182,7 @@ const config = {
         // 与 Docsify 的 gen-sidebar 语义对齐：URL 用文件名（去扩展名），不注入前缀
         showLastUpdateTime: false,
         showLastUpdateAuthor: false,
+        rehypePlugins: [rehypeDemoteExtraH1],
       },
     ],
     [
@@ -191,6 +194,7 @@ const config = {
         sidebarPath: './sidebars-starred.js',
         showLastUpdateTime: false,
         showLastUpdateAuthor: false,
+        rehypePlugins: [rehypeDemoteExtraH1],
       },
     ],
     [
@@ -206,6 +210,7 @@ const config = {
         exclude: ['.meta/**'],
         showLastUpdateTime: false,
         showLastUpdateAuthor: false,
+        rehypePlugins: [rehypeDemoteExtraH1],
       },
     ],
     [
@@ -220,6 +225,7 @@ const config = {
         exclude: ['catalog/**'],
         showLastUpdateTime: false,
         showLastUpdateAuthor: false,
+        rehypePlugins: [rehypeDemoteExtraH1],
       },
     ],
   ],
