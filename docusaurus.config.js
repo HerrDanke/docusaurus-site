@@ -5,7 +5,7 @@
 import path from 'node:path';
 import { themes as prismThemes } from 'prism-react-renderer';
 
-import rehypeDemoteExtraH1 from './src/plugins/rehype-demote-extra-h1.mjs';
+import remarkDemoteExtraH1 from './src/plugins/remark-demote-extra-h1.mjs';
 
 const VAULT = '/root/webhost/vault';
 
@@ -182,7 +182,8 @@ const config = {
         // 与 Docsify 的 gen-sidebar 语义对齐：URL 用文件名（去扩展名），不注入前缀
         showLastUpdateTime: false,
         showLastUpdateAuthor: false,
-        rehypePlugins: [rehypeDemoteExtraH1],
+        // 多 h1 文档的标题降级：必须在 remark 阶段（TOC 也在 remark 阶段生成）
+        beforeDefaultRemarkPlugins: [remarkDemoteExtraH1],
       },
     ],
     [
@@ -194,7 +195,8 @@ const config = {
         sidebarPath: './sidebars-starred.js',
         showLastUpdateTime: false,
         showLastUpdateAuthor: false,
-        rehypePlugins: [rehypeDemoteExtraH1],
+        // 多 h1 文档的标题降级：必须在 remark 阶段（TOC 也在 remark 阶段生成）
+        beforeDefaultRemarkPlugins: [remarkDemoteExtraH1],
       },
     ],
     [
@@ -210,7 +212,8 @@ const config = {
         exclude: ['.meta/**'],
         showLastUpdateTime: false,
         showLastUpdateAuthor: false,
-        rehypePlugins: [rehypeDemoteExtraH1],
+        // 多 h1 文档的标题降级：必须在 remark 阶段（TOC 也在 remark 阶段生成）
+        beforeDefaultRemarkPlugins: [remarkDemoteExtraH1],
       },
     ],
     [
@@ -225,7 +228,8 @@ const config = {
         exclude: ['catalog/**'],
         showLastUpdateTime: false,
         showLastUpdateAuthor: false,
-        rehypePlugins: [rehypeDemoteExtraH1],
+        // 多 h1 文档的标题降级：必须在 remark 阶段（TOC 也在 remark 阶段生成）
+        beforeDefaultRemarkPlugins: [remarkDemoteExtraH1],
       },
     ],
   ],
