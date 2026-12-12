@@ -200,6 +200,10 @@ const config = {
         path: path.resolve(VAULT, 'DailyBrief'),
         routeBasePath: 'DailyBrief',
         sidebarPath: './sidebars-dailybrief.js',
+        // .meta/ 存放项目说明、数据源清单与抓取脚本，属工程元数据，
+        // 不是简报正文，故排除：文档页、侧边栏、搜索索引一并排除。
+        // 站点上「每日简报」左侧只应出现按日期排序的简报列表。
+        exclude: ['.meta/**'],
         showLastUpdateTime: false,
         showLastUpdateAuthor: false,
       },
