@@ -143,12 +143,12 @@ const config = {
         language: ['en', 'zh'],
         searchResultLimits: 10,
         searchResultContextMaxLength: 60,
-        // 本站没有 id 为 default 的 docs 实例（只有 tech/assets 两个），
+        // 本站没有 id 为 default 的 docs 实例（只有 tech/list/dailybrief/assets 四个），
         // 非文档页（主页等）上 activePlugin 为空时用它兜底，避免报错
         docsPluginIdForPreferredVersion: 'tech',
-        // 插件默认只索引 /docs 路由；本站文档在 /Tech/ 和 /Assets/，必须显式声明
-        docsRouteBasePath: ['Tech', 'Assets', 'DailyBrief'],
-        docsDir: [path.resolve(VAULT, 'Tech'), path.resolve(VAULT, 'Assets'), path.resolve(VAULT, 'DailyBrief')],
+        // 插件默认只索引 /docs 路由；本站文档在 /Tech/、/Assets/、/list/、/DailyBrief/，必须显式声明
+        docsRouteBasePath: ['Tech', 'Assets', 'list', 'DailyBrief'],
+        docsDir: [path.resolve(VAULT, 'Tech'), path.resolve(VAULT, 'Assets'), path.resolve(VAULT, 'list'), path.resolve(VAULT, 'DailyBrief')],
         indexBlog: false,
       },
     ],
