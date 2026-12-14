@@ -117,9 +117,11 @@ const config = {
   organizationName: 'HerrDanke',
   projectName: 'ObsidiaNote',
 
-  // 评估期宽容：个别文件（HTML 裸标签等）不打断构建，仅告警
-  onBrokenLinks: 'warn',
-  onBrokenMarkdownLinks: 'warn',
+  // 破损链接 / 锚点一律让构建失败（2026-12-14 收紧；此前是 'warn'，坏链接会静默上线）。
+  // vault 内的相对 md 链接由 markdown.hooks.onBrokenMarkdownLinks 在 remark 阶段判定，
+  // 站内路由与锚点由 postBuild 的 broken links checker 判定。
+  onBrokenLinks: 'throw',
+  onBrokenAnchors: 'throw',
   onDuplicateRoutes: 'warn',
 
   i18n: {
@@ -132,6 +134,11 @@ const config = {
   // admonitions/代码高亮/TOC 均为 remark 级，不受影响。
   markdown: {
     format: 'md',
+    hooks: {
+      // 旧顶层 onBrokenMarkdownLinks 自 v3.10 起废弃（会打 deprecation warning，v4 移除）；
+      // 现迁到 markdown.hooks。vault 里指向不存在 md / 被 exclude 目录的链接直接报错。
+      onBrokenMarkdownLinks: 'throw',
+    },
   },
 
   themes: [
@@ -192,7 +199,7 @@ const config = {
         id: 'list',
         path: path.resolve(VAULT, 'list'),
         routeBasePath: 'list',
-        sidebarPath: './sidebars-starred.js',
+        sidebarPath: './sidebars-list.js',
         // software-inventory-data/ 是软件清单的原始数据与过程报告（json + 两份 md 报告），
         // 属工程元数据而非站点正文，排除：文档页、侧边栏、搜索索引一并排除。
         exclude: ['software-inventory-data/**'],

@@ -41,7 +41,7 @@ build/ → nginx 8081
   ⚠️ **必须挂在 `beforeDefaultRemarkPlugins`**：TOC 在 remark 阶段生成，用 rehype 阶段改标题为时已晚（2026-12-12 踩过）。
   ⚠️ 不改 vault 原文：这些块带 `<!-- xxx:begin (do not edit) -->` 标记，由外部工具维护，改原文可能被下次同步覆盖。
 - **landing 插件（SSG 落地页）**：vault 的 Tech/、Assets/ 根目录没有 index.md，且 vault 只读不能新增。自定义 `landingPlugin` 在构建期把分区顶层分类算成卡片数据，注入为 `/Tech`、`/Assets` 的 **exact 叶子路由**——因此落地页会被 SSG 成静态 HTML，直链无需应用壳，也没有空壳带来的 hydration mismatch。
-- **`@easyops-cn/docusaurus-search-local`**：本地中文分词全文搜索（jieba），索引 `/Tech`、`/Assets`、`/DailyBrief`。
+- **`@easyops-cn/docusaurus-search-local`**：本地中文分词全文搜索（jieba），索引 `/Tech`、`/Assets`、`/list`、`/DailyBrief`。
 - **应用壳与尾斜杠**：nginx 对 `/Tech/`、`/Assets/` 301 归一化到无斜杠版本，其余路径回退 404.html。
 
 ## 快速开始
@@ -70,7 +70,7 @@ npm run serve
 |---|---|---|
 | `Restart=on-failure` + `RestartSec=60s` | 构建失败（非 0 退出）60 秒后重试 | oneshot 成功后即结束，**不会**被反复拉起；只有失败才重试 |
 | `TimeoutStartSec=1800` | 单次构建最长 30 分钟 | 超时按失败处理并触发重试 |
-| `StartLimitIntervalSec=1800` + `StartLimitBurst=3` | 30 分钟内失败 3 次即锁定 | **必须写在 `[Unit]`，不是 `[Service]`**；写在 `[Service]` 会被 systemd 静默忽略，限流失效且不报错 |
+| `StartLimitIntervalSec=0` + `StartLimitBurst=3` | **关闭**启动频率限制（timer 每 5 分钟一次，空跑也算启动，限流会导致 push 后再也不自动发布） | **必须写在 `[Unit]`，不是 `[Service]`**；写在 `[Service]` 会被 systemd 静默忽略，限流失效且不报错 |
 | `OnBootSec=2min`（timer） | 开机后 2 分钟补一次构建 | 状态文件在 `/run/docusaurus-deployed.sha`，重启后丢失，**开机首次必做全量构建**（`npm ci` + `build`） |
 | `Persistent=true`（timer） | 关机期间错过的触发会在开机后补跑 | 与 `OnBootSec` 配合，保证开机即同步 |
 
@@ -91,7 +91,9 @@ systemctl reset-failed docusaurus-deploy.service
 
 ## 已知行为差异
 
-- 个别 vault 内相对 markdown 链接（`./xxx.md`）Docusaurus 无法解析（原 Docsify 时代能），构建期告警，不影响渲染。
+- **破损链接 / 锚点现在会让构建失败**（2026-12-14 起 `onBrokenLinks: 'throw'`、`onBrokenAnchors: 'throw'`、`markdown.hooks.onBrokenMarkdownLinks: 'throw'`）。
+  旧行为是 `warn`，坏链会静默上线。vault 里改笔记时若链接指向不存在的 md、被 `exclude` 的目录（`Assets/catalog/**`、`list/software-inventory-data/**`、`DailyBrief/.meta/**`）或不存在的锚点，
+  `npm run build` / timer 会直接失败（看 `/tmp/docusaurus-build.log` 的 broken links / anchors 清单）。修内容，不要把配置改回 `warn`。
 - `Assets/catalog` 分类标题取自 vault 内 `catalog/README.md` 的 H1，忠实于内容。
 
 ## 清单类页面的宽表格版式（2026-11-22）
