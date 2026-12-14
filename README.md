@@ -6,7 +6,7 @@ Obsidian 知识库（ObsidiaNote）的 **Docusaurus 正式站**（8081）。2026
 
 ```
 Obsidian vault（HerrDanke/ObsidiaNote）          ← 内容真相源（只读）
-├── Tech/  Assets/  starred/  DailyBrief/        ← 由四个 plugin-content-docs 实例直接读取（path 指向外部目录）
+├── Tech/  Assets/  list/  DailyBrief/        ← 由四个 plugin-content-docs 实例直接读取（path 指向外部目录）
       │  每 5 分钟 docusaurus-deploy.timer（复用 /run/vault-deploy.lock）
       ▼
 本仓库（Docusaurus）                              ← 站点代码
@@ -27,7 +27,7 @@ build/ → nginx 8081
   |---|---|---|---|
   | `tech` | `vault/Tech` | `/Tech/...` | Tech |
   | `assets` | `vault/Assets` | `/Assets/...` | Assets |
-  | `starred` | `vault/starred` | `/starred/...` | ⭐ 标星 / 🧾 软件清单 |
+  | `list` | `vault/list` | `/list/...` | ⭐ 标星 / 🧾 软件清单 |
   | `dailybrief` | `vault/DailyBrief` | `/DailyBrief/...` | 📰 每日简报 |
 
   `routeBasePath` 保持原 Docsify 的 URL 形态。
@@ -96,12 +96,12 @@ systemctl reset-failed docusaurus-deploy.service
 
 ## 清单类页面的宽表格版式（2026-11-22）
 
-`/starred/*` 下的页面（标星清单、本机软件清单）是 markdown 生成的大表格，Docusaurus 默认
+`/list/*` 下的页面（标星清单、本机软件清单）是 markdown 生成的大表格，Docusaurus 默认
 `.markdown table { display:block; overflow:auto }` 会把列宽压到 min-content，导致「下载 · 官网」
 两个链接各自折行、整张表被拉成竖条。处理方式：
 
 - **`src/theme/DocItem/Content/index.js`**（`npx docusaurus swizzle @docusaurus/theme-classic DocItem/Content --eject --danger --javascript` 生成后改一处）：
-  按 `metadata.permalink` 前缀 `/starred/` 给正文容器追加 `doc-wide-page`。
+  按 `metadata.permalink` 前缀 `/list/` 给正文容器追加 `doc-wide-page`。
   > 两个踩过的坑：① `metadata` 在运行时**没有 `pluginId` 字段**，判断实例只能靠 permalink；
   > ② 不要在 Layout 层用 DOM 副作用加 class——React 水合会重建 article 内容，class 与任何
   > wrapper 都会丢（还容易引出 hydration mismatch）。class 直接写在渲染 `.theme-doc-markdown`

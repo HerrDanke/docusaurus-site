@@ -189,10 +189,13 @@ const config = {
     [
       '@docusaurus/plugin-content-docs',
       {
-        id: 'starred',
-        path: path.resolve(VAULT, 'starred'),
-        routeBasePath: 'starred',
+        id: 'list',
+        path: path.resolve(VAULT, 'list'),
+        routeBasePath: 'list',
         sidebarPath: './sidebars-starred.js',
+        // software-inventory-data/ 是软件清单的原始数据与过程报告（json + 两份 md 报告），
+        // 属工程元数据而非站点正文，排除：文档页、侧边栏、搜索索引一并排除。
+        exclude: ['software-inventory-data/**'],
         showLastUpdateTime: false,
         showLastUpdateAuthor: false,
         // 多 h1 文档的标题降级：必须在 remark 阶段（TOC 也在 remark 阶段生成）
@@ -249,8 +252,8 @@ const config = {
           srcDark: 'img/logo-dark.svg',
         },
         items: [
-          { to: '/starred/starred-repos', label: '⭐ 标星', position: 'left' },
-          { to: '/starred/software-inventory', label: '🧾 软件清单', position: 'left' },
+          { to: '/list/starred-repos', label: '⭐ 标星', position: 'left' },
+          { to: '/list/software-inventory', label: '🧾 软件清单', position: 'left' },
           { type: 'docSidebar', sidebarId: 'dailybrief', label: '📰 每日简报', position: 'left', docsPluginId: 'dailybrief' },
           { type: 'docSidebar', sidebarId: 'tech', label: 'Tech', position: 'left', docsPluginId: 'tech' },
           { type: 'docSidebar', sidebarId: 'assets', label: 'Assets', position: 'left', docsPluginId: 'assets' },

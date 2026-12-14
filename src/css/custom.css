@@ -28,7 +28,7 @@
 }
 
 /* ===== 清单类页面的宽表格版式 =====
-   背景：vault 里的清单页（/starred/*）由 markdown 生成，原始 <table> 没有 wrapper；
+   背景：vault 里的清单页（/list/*）由 markdown 生成，原始 <table> 没有 wrapper；
    Docusaurus 默认 .markdown table 是 display:block + overflow:auto，列宽被压到
    min-content，「下载 · 官网」两个链接于是各自折行、整张表拉成竖条。
 
@@ -41,7 +41,7 @@
      软件表   软件 | 版本 | 来源 | 官方链接 | 说明
    历史坑：按列数写规则时目录表被当成仓库表，「数量」列被拉到 443px、「说明」挤成 96px，
    目录行高 184px；更早按 nth-child 给仓库表描述列设 nowrap，整页 2515px 要横向拖。
-   只对 starred 实例生效（class 由 src/theme/DocItem/Content 挂）。 */
+   只对 list 实例生效（class 由 src/theme/DocItem/Content 挂）。 */
 .doc-wide-page table {
   display: table;
   width: 100%;
