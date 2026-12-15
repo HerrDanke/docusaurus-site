@@ -216,10 +216,10 @@ const config = {
         path: path.resolve(VAULT, 'DailyBrief'),
         routeBasePath: 'DailyBrief',
         sidebarPath: './sidebars-dailybrief.js',
-        // .meta/ 存放项目说明、数据源清单与抓取脚本，属工程元数据，
-        // 不是简报正文，故排除：文档页、侧边栏、搜索索引一并排除。
+        // meta/ 存放项目说明、数据源清单（原 .meta/，2026-12-15 去点改名以便文件栏可见），
+        // 属工程元数据，不是简报正文，故排除：文档页、侧边栏、搜索索引一并排除。
         // 站点上「每日简报」左侧应只出现「月份分类 → 当月简报」两层，无其它杂项。
-        exclude: ['.meta/**'],
+        exclude: ['meta/**'],
         showLastUpdateTime: false,
         showLastUpdateAuthor: false,
         // 多 h1 文档的标题降级：必须在 remark 阶段（TOC 也在 remark 阶段生成）

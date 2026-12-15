@@ -18,8 +18,8 @@
 //          取负值后新月份排得越前，因此最新月份自动置顶，
 //          且新月份无需回头修改其它月份的配置。
 //
-// 注意：.meta/ 属工程元数据，已在 docusaurus.config.js 中 `exclude: ['.meta/**']`。
-// vault/DailyBrief 下只放月份目录与 .meta/；月份目录内只放简报正文与 _category_.json，
+// 注意：meta/ 属工程元数据（原 .meta/），已在 docusaurus.config.js 中 `exclude: ['meta/**']`。
+// vault/DailyBrief 下只放月份目录与 meta/；月份目录内只放简报正文与 _category_.json，
 // 否则会混进侧边栏列表。
 /** @type {import('@docusaurus/plugin-content-docs').SidebarsConfig} */
 module.exports = {
